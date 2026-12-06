@@ -436,7 +436,7 @@ html{scroll-padding-top:118px}
     </section>
   </main>
 
-  <footer class="site-footer wrap"><a class="footer-brand" href="#top"><span class="brand-mark" aria-hidden="true"></span>Krogh Advisory</a><span>AI i praksis.<br>Opgave for opgave.</span><span>ADRESSE_TODO · <a href="mailto:kontakt@kroghadvisory.dk">kontakt@kroghadvisory.dk</a><br>© <span data-year>2026</span> · <a href="privatliv.html">Privatliv</a><!-- CVR-nr. tilføjes, når det er registreret --></span><a class="back-top" href="#top">Til toppen <svg class="icon" aria-hidden="true"><use href="#arrow-up"/></svg></a></footer>
+  <footer class="site-footer wrap"><a class="footer-brand" href="#top"><span class="brand-mark" aria-hidden="true"></span>Krogh Advisory</a><span>AI i praksis.<br>Opgave for opgave.</span><span>København, DK<!-- Adresse og mail tilføjes, når de er klar --><br>© <span data-year>2026</span> · <a href="privatliv.html">Privatliv</a><!-- CVR-nr. tilføjes, når det er registreret --></span><a class="back-top" href="#top">Til toppen <svg class="icon" aria-hidden="true"><use href="#arrow-up"/></svg></a></footer>
 
   <dialog class="contact-dialog" id="contact-dialog" aria-labelledby="dialog-title"><div class="dialog-top"><span class="eyebrow">Krogh Advisory / Første samtale</span><button type="button" class="dialog-close" aria-label="Luk samtalevinduet"><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></button></div><p class="dialog-duration">20 min.</p><h2 id="dialog-title">Lad os begynde<br>med jeres hverdag.</h2><p>En uforpligtende samtale om, hvor I er med AI, og hvad der kunne være et relevant næste skridt. Vi holder samtaler kl. 8.00–9.30 eller efter aftale.</p><ol class="conversation-list"><li><span>01</span> Hvilke opgaver fylder hos jer?</li><li><span>02</span> Hvad har I allerede prøvet?</li><li><span>03</span> Hvad vil I gerne have hjælp til?</li></ol><a class="dialog-mail-link" id="contact-destination" hidden>Foreslå en samtale <span aria-hidden="true">↗</span></a><p class="contact-setup-note" id="contact-setup-note">Kontaktoplysninger tilføjes, før siden åbner for henvendelser.</p></dialog>
 
@@ -605,7 +605,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 </script>
 <script>
 /* Add the owner's confirmed contact destination before opening for enquiries. */
-const CONTACT = Object.freeze({ email: 'kontakt@kroghadvisory.dk', bookingUrl: '' });
+// Sættes til 'kontakt@kroghadvisory.dk', når mail på domænet virker.
+const CONTACT = Object.freeze({ email: '', bookingUrl: '' });
 
 const heroTitle = document.querySelector('#hero-title');
 if (heroTitle) {
