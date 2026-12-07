@@ -452,3 +452,6 @@ html:not(.js) .hero-title-wrap{overflow-x:clip}
   .practice-tabs button{font-size:13px;padding:16px 8px}
   .contact h2{font-size:12.9vw}
 }
+/* Hydrogen-verifikation 7. dec. */
+@media(max-width:760px){.about .brand-drawing{display:none}}
+@media(max-width:480px){.sample-after{overflow-x:auto}.sample-after table{min-width:420px}}
