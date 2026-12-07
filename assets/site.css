@@ -311,3 +311,11 @@ html{scroll-padding-top:118px}
 .site-footer a:not(.footer-brand){display:inline-block}
 @media print{.article-page{padding-bottom:0}.article-body{padding-bottom:0}.site-footer{min-height:0;padding-block:12px}}
 .insights-heading .archive-title{font-stretch:85%;font-variation-settings:'wdth' 82,'wght' 530;line-height:1.02;letter-spacing:-.045em}
+/* Review runde 3 */
+html:not(.js) .menu-toggle{display:none}
+@media(min-width:761px){html:not(.js) .hero h1{font-size:23.5vw}}
+html:not(.js) .hero-title-wrap{overflow-x:clip}
+.insights-all{grid-column:-2;justify-self:start;margin-top:32px}
+@media(max-width:760px){.mobile-nav{min-height:calc(100dvh - 80px)}}
+@media print{details::details-content{content-visibility:visible!important}.hero h1{font-size:22vw!important}}
+@media(forced-colors:active){.practice-tabs button[aria-selected=true]{outline:2px solid CanvasText;outline-offset:-3px}.menu-glyph::before,.menu-glyph::after,.brand-mark::before,.brand-mark::after{background:CanvasText}}
