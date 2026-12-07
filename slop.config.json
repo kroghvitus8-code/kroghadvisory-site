@@ -1,0 +1,17 @@
+{
+  "_kommentar": "Grænser pr. side for scripts/slop-check.mjs. Tallene er sat på det nuværende maksimum pr. side ved commit 818f9ce, så de kun kan falde. Stram dem efter oprydningen: sænk et tal, når siden ligger under grænsen, og sæt mønsteret til 0, når det er helt væk. Kør 'node scripts/slop-check.mjs --report' for at se de aktuelle tal pr. side.",
+  "limits": {
+    "symbols": 13,
+    "dashes": 6,
+    "ladOs": 0,
+    "ikkeMenY": 1,
+    "detHandlerIkkeOm": 0,
+    "buzzwords": 3,
+    "duplicateLinks": 16,
+    "repeat": {
+      "workflow": 9,
+      "konkret": 5,
+      "i praksis": 4
+    }
+  }
+}
