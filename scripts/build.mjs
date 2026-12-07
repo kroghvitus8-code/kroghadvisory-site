@@ -1,0 +1,38 @@
+// Indsætter fælles dele (partials/*.html) mellem markører i sidens HTML-filer.
+// Brug: node scripts/build.mjs          opdaterer filerne
+//       node scripts/build.mjs --check  fejler, hvis en fil ikke er opdateret (til CI)
+import { readFileSync, writeFileSync, readdirSync, existsSync } from 'node:fs';
+import { join } from 'node:path';
+
+const site = new URL('..', import.meta.url).pathname;
+const check = process.argv.includes('--check');
+
+const pages = ['index.html', '404.html', 'artikel/index.html'];
+for (const slug of readdirSync(join(site, 'artikel'), { withFileTypes: true })) {
+  if (slug.isDirectory() && existsSync(join(site, 'artikel', slug.name, 'index.html'))) {
+    pages.push(`artikel/${slug.name}/index.html`);
+  }
+}
+
+// 404 kan vises på enhver sti, så den bruger rod-relative links.
+const rootFor = page => page === '404.html' ? '/' : '../'.repeat(page.split('/').length - 1);
+const homeFor = page => page === 'index.html' ? '#top' : (rootFor(page) || './');
+
+let stale = 0;
+for (const page of pages) {
+  const file = join(site, page);
+  const before = readFileSync(file, 'utf8');
+  const after = before.replace(/<!-- partial:(\w+) -->[\s\S]*?<!-- \/partial:\1 -->/g, (_, name) => {
+    const body = readFileSync(join(site, 'partials', `${name}.html`), 'utf8').trim()
+      .replaceAll('{{root}}', rootFor(page)).replaceAll('{{home}}', homeFor(page));
+    return `<!-- partial:${name} -->${body}<!-- /partial:${name} -->`;
+  });
+  if (!after.includes('<!-- partial:footer -->')) { console.error(`${page}: mangler <!-- partial:footer -->`); stale++; continue; }
+  if (after !== before) {
+    stale++;
+    if (check) console.error(`${page}: ikke opdateret. Kør node scripts/build.mjs`);
+    else { writeFileSync(file, after); console.log(`opdateret ${page}`); }
+  }
+}
+if (check && stale) process.exit(1);
+if (check) console.log(`${pages.length} sider er opdaterede`);

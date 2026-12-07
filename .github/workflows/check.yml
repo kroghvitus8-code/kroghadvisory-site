@@ -5,6 +5,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Tjek fælles dele
+        run: node scripts/build.mjs --check
       - name: Valider HTML
         run: npx --yes html-validate@9 index.html privatliv.html 404.html artikel/index.html artikel/*/index.html
       - name: Tjek links
