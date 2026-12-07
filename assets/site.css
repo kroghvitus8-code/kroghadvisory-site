@@ -236,13 +236,6 @@ html{scroll-padding-top:118px}
 
 .article-header .article-back{grid-column:2}
 
-@media(prefers-reduced-motion:no-preference){
-  @keyframes hero-enter{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
-  @keyframes example-enter{from{opacity:.3;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
-  .hero-title-wrap{animation:hero-enter .8s var(--ease) both}
-  .practice-panel:not([hidden]) .workflow-stages{animation:example-enter .35s var(--ease)}
-}
-
 @media(min-width:1700px){
   .hero{min-height:870px}.hero-bottom{min-height:315px}.hero-position{max-width:570px}.hero-plus{width:190px;height:190px}.service-row summary{min-height:136px}.method-step{min-height:405px}.method-step>p{font-size:15px}.workflow-stages p{font-size:15px;max-width:360px}.workflow-stages{padding-block:42px}.practice-panel{padding:34px 40px 30px}
 }
@@ -319,3 +312,143 @@ html:not(.js) .hero-title-wrap{overflow-x:clip}
 @media(max-width:760px){.mobile-nav{min-height:calc(100dvh - 80px)}}
 @media print{details::details-content{content-visibility:visible!important}.hero h1{font-size:22vw!important}}
 @media(forced-colors:active){.practice-tabs button[aria-selected=true]{outline:2px solid CanvasText;outline-offset:-3px}.menu-glyph::before,.menu-glyph::after,.brand-mark::before,.brand-mark::after{background:CanvasText}}
+
+/* Forside: færre elementer, mere luft. Typografi og hårlinjer bærer siden. */
+.hero-title-wrap{margin-top:clamp(48px,7vh,96px)}
+.hero-bottom{grid-template-columns:33.333% 1fr;align-items:center;min-height:320px;padding-top:48px;padding-bottom:60px;gap:0}
+.hero-symbol{min-height:200px;margin-left:0}
+.hero-plus{width:200px;height:200px}
+.hero-position{max-width:580px;padding-top:0}
+.hero-cta{display:inline-block;margin-top:32px;padding-bottom:6px;border-bottom:1px solid var(--blue);color:var(--blue);font-size:16px;letter-spacing:-.01em}
+.hero-cta:hover{color:var(--ink);border-bottom-color:var(--ink)}
+
+#home-view .section{padding-top:150px}
+.section-heading{grid-template-columns:58.333% 41.667%;gap:0;align-items:start;margin-bottom:64px}
+.section-heading>.section-aside{padding-top:12px;padding-left:clamp(0px,4vw,72px)}
+.section-heading .section-intro{margin-top:0}
+.section-heading .aside-note{margin-top:26px;max-width:34ch}
+
+.ai-start{padding:52px 0 68px;margin-bottom:56px;gap:clamp(32px,5vw,90px)}
+.ai-start-aside h3{margin-top:0;font-size:clamp(34px,4.2vw,58px)}
+.ai-start-aside p:not(.eyebrow){font-size:15px;line-height:1.65;max-width:38ch}
+.ai-start-list{column-gap:48px}
+.ai-start-list li{display:block;padding:24px 0;border-bottom:1px solid var(--line)}
+.ai-start-list li:nth-child(odd){padding-right:24px}
+.ai-start-list h4{font-size:19px;margin:0 0 7px}
+.ai-start-list p{font-size:14px;line-height:1.6;max-width:38ch}
+.service-formats{margin:80px 0 26px;align-items:baseline}
+.service-formats h3{font-size:14px;font-weight:500;letter-spacing:-.01em;text-transform:none}
+.service-formats>p{font-size:14px;max-width:46ch}
+
+.service-row summary{grid-template-columns:44% 1fr 26px;gap:clamp(16px,3vw,48px);min-height:116px;padding-block:8px}
+.service-row h3{font-size:clamp(26px,2.6vw,42px)}
+.service-row summary>.summary-text{font-size:14px;max-width:34ch;padding-right:0}
+.service-row summary:hover h3{transform:none}
+.service-detail{grid-template-columns:44% 1fr;gap:clamp(16px,3vw,48px);padding:4px 0 44px;margin-left:0;font-size:15px}
+.service-detail>p{max-width:none}
+.service-detail ul{margin-top:0}
+
+.practice-heading{margin-bottom:52px}
+.practice-tabs button{font-size:20px;padding:26px 26px 22px;letter-spacing:-.02em}
+.workflow-heading{padding-bottom:20px}
+.workflow-stages{grid-template-columns:repeat(3,minmax(0,1fr));gap:0;padding:36px 0 34px}
+.workflow-stages>div{padding-right:clamp(20px,3vw,44px)}
+.workflow-stages>div+div{border-left:1px solid var(--line);padding-left:clamp(20px,3vw,44px)}
+.workflow-stages>div:last-child{padding-right:0}
+.workflow-label{color:var(--muted);font-size:10px;letter-spacing:.07em;margin-bottom:18px}
+.workflow-stages h3{min-height:0;font-size:clamp(24px,2.1vw,34px)}
+.workflow-stages p{min-height:0;margin-top:16px;max-width:32ch;font-size:14px}
+.workflow-review{grid-template-columns:1fr auto;gap:32px;padding-top:22px}
+.review-person{padding-left:0}
+
+.method-heading{grid-template-columns:58.333% 41.667%;align-items:end;margin-bottom:52px}
+.method-heading h2{font-size:clamp(40px,4.4vw,70px)}
+.method-heading>p:last-child{font-size:15px;line-height:1.6;max-width:34ch;padding-bottom:8px}
+.method-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+.method-list li{display:grid;grid-template-columns:41.667% 1fr;gap:24px;align-items:baseline;padding:30px 0;border-bottom:1px solid var(--line)}
+.method-list h3{font-size:clamp(26px,2.6vw,38px);font-variation-settings:'wdth' 85,'wght' 540;letter-spacing:-.03em;line-height:1.1}
+.method-list p{font-size:15px;line-height:1.65;color:#4b515a;max-width:52ch}
+.method-caption{display:block;margin-top:20px;font-size:11px}
+
+#home-view .article-row{grid-template-columns:1fr;gap:10px;padding-block:30px;min-height:0}
+#home-view .article-row .article-meta{grid-column:1;grid-row:auto;flex-direction:row;gap:20px}
+#home-view .article-row h3{grid-column:1;grid-row:auto;font-size:clamp(25px,2.2vw,34px)}
+
+.faq-heading{grid-template-columns:1fr;gap:0;margin-bottom:44px}
+.faq-row summary{grid-template-columns:1fr 24px;gap:24px;min-height:82px}
+.faq-answer{padding:0 0 30px;max-width:820px}
+
+.contact{padding-top:64px;padding-bottom:64px}
+.contact h2{margin:0;font-size:clamp(64px,9.8vw,182px)}
+.contact-bottom{margin-top:56px;padding-top:26px}
+.contact-dialog .dialog-top{justify-content:flex-end;margin-bottom:24px}
+
+@media(max-width:1100px){
+  .hero-bottom{grid-template-columns:38% 1fr;min-height:300px}
+  .hero-plus{width:170px;height:170px}
+  .hero-position{max-width:470px}
+  .section-heading{padding-right:0}
+  .section-heading>.section-aside{padding-left:32px}
+  .service-row summary{grid-template-columns:42% 1fr 22px}
+  .service-detail{grid-template-columns:42% 1fr}
+  .method-heading>p:last-child{max-width:30ch}
+  .practice-tabs button{font-size:18px;padding:24px 20px}
+}
+@media(max-width:760px){
+  .hero-title-wrap{margin-top:44px}
+  .hero-bottom{grid-template-columns:1fr;gap:30px;min-height:0;padding-top:36px;padding-bottom:46px}
+  .hero-symbol{grid-column:1;grid-row:1;min-height:104px;align-self:start}
+  .hero-plus{width:104px;height:104px}
+  .hero-position{grid-column:1;grid-row:2;align-self:start;padding-left:0;max-width:none}
+  .hero-cta{font-size:15px;margin-top:24px}
+  #home-view .section{padding-top:88px}
+  .section-heading{grid-template-columns:1fr;gap:26px;margin-bottom:44px}
+  .section-heading>.section-aside{padding:0}
+  .section-heading .aside-note,.section-aside .aside-note{display:block;max-width:46ch;margin-top:20px;font-size:13px;line-height:1.6}
+  .ai-start{grid-template-columns:1fr;padding:36px 0 44px;margin-bottom:44px;gap:28px}
+  .ai-start-list{grid-template-columns:1fr;column-gap:0}
+  .ai-start-list li:nth-child(odd){padding-right:0}
+  .service-formats{grid-template-columns:1fr;gap:12px;margin:56px 0 22px}
+  .service-row summary{grid-template-columns:1fr 22px;gap:8px 16px;min-height:0;padding:22px 0}
+  .service-row h3{grid-column:1;grid-row:1;font-size:28px}
+  .service-row summary>.summary-text{grid-column:1;grid-row:2;font-size:13px;max-width:38ch}
+  .expand-icon{grid-column:2;grid-row:1/3}
+  .service-detail{display:block;padding:0 0 32px;margin-left:0}
+  .service-detail>div{margin-top:22px}
+  .practice-heading{margin-bottom:36px}
+  .practice-tabs button{font-size:15px;padding:20px 14px;line-height:1.25}
+  .workflow-stages{grid-template-columns:1fr;gap:0;padding:6px 0 0}
+  .workflow-stages>div{display:block;padding:22px 0;border-top:1px solid var(--line)}
+  .workflow-stages>div+div{border-left:0;padding-left:0}
+  .workflow-stages>div:last-child{padding-right:0}
+  .workflow-label{grid-column:auto;grid-row:auto;display:block;padding-top:0;margin-bottom:12px}
+  .workflow-stages h3{grid-column:auto;font-size:26px;line-height:1.12}
+  .workflow-stages p{grid-column:auto;margin-top:12px;max-width:42ch;font-size:13px}
+  .workflow-review{grid-template-columns:1fr;gap:8px;padding-top:20px}
+  .method-heading{grid-template-columns:1fr;gap:18px;margin-bottom:36px}
+  .method-heading>p:last-child{display:block;justify-self:start;font-size:14px;padding-bottom:0}
+  .method-list li{grid-template-columns:1fr;gap:8px;padding:24px 0}
+  .method-list h3{font-size:27px}
+  .method-list p{font-size:14px}
+  #home-view .insights{grid-template-columns:1fr;gap:36px}
+  #home-view .article-row{grid-template-columns:1fr;gap:10px;min-height:0;padding-block:26px}
+  #home-view .article-row h3{font-size:27px}
+  .faq-heading{margin-bottom:32px}
+  .faq-row summary{grid-template-columns:1fr 20px;gap:16px;min-height:66px}
+  .faq-answer{padding:0 0 26px}
+  .about{padding-top:96px;padding-bottom:96px}
+  .contact{padding-top:48px;padding-bottom:52px}
+  .contact h2{font-size:clamp(44px,12.7vw,64px)}
+  .contact-bottom{grid-template-columns:1fr;gap:30px;margin-top:38px;padding-top:24px}
+  .contact-cta{justify-self:stretch}
+}
+@media(max-width:600px){
+  .practice-tabs button{font-size:14px;padding:18px 10px}
+  .contact h2{font-size:clamp(42px,12.7vw,60px)}
+  .method-list h3{font-size:26px}
+}
+@media(max-width:380px){
+  .hero-plus{width:92px;height:92px}
+  .practice-tabs button{font-size:13px;padding:16px 8px}
+  .contact h2{font-size:12.9vw}
+}
