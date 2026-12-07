@@ -7,7 +7,7 @@ import { join } from 'node:path';
 const site = new URL('..', import.meta.url).pathname;
 const check = process.argv.includes('--check');
 
-const pages = ['index.html', '404.html', 'artikel/index.html'];
+const pages = ['index.html', '404.html', 'privatliv.html', 'artikel/index.html'];
 for (const slug of readdirSync(join(site, 'artikel'), { withFileTypes: true })) {
   if (slug.isDirectory() && existsSync(join(site, 'artikel', slug.name, 'index.html'))) {
     pages.push(`artikel/${slug.name}/index.html`);

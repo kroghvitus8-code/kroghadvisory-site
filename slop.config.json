@@ -1,17 +1,17 @@
 {
-  "_kommentar": "Grænser pr. side for scripts/slop-check.mjs. Tallene er sat på det nuværende maksimum pr. side ved commit 818f9ce, så de kun kan falde. Stram dem efter oprydningen: sænk et tal, når siden ligger under grænsen, og sæt mønsteret til 0, når det er helt væk. Kør 'node scripts/slop-check.mjs --report' for at se de aktuelle tal pr. side.",
+  "_kommentar": "Grænser pr. side for scripts/slop-check.mjs. Tallene er sat på det nuværende maksimum pr. side efter oprydningen 7. dec. 2026, så de kun kan falde. Stram dem efter oprydningen: sænk et tal, når siden ligger under grænsen, og sæt mønsteret til 0, når det er helt væk. Kør 'node scripts/slop-check.mjs --report' for at se de aktuelle tal pr. side.",
   "limits": {
-    "symbols": 13,
-    "dashes": 6,
+    "symbols": 2,
+    "dashes": 5,
     "ladOs": 0,
     "ikkeMenY": 1,
     "detHandlerIkkeOm": 0,
-    "buzzwords": 3,
+    "buzzwords": 1,
     "duplicateLinks": 16,
     "repeat": {
-      "workflow": 9,
-      "konkret": 5,
-      "i praksis": 4
+      "workflow": 8,
+      "konkret": 4,
+      "i praksis": 3
     }
   }
 }
