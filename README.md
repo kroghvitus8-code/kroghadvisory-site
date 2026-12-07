@@ -2,10 +2,12 @@
 
 Statisk hjemmeside for Krogh Advisory. Det er ren HTML uden build, cookies og tracking.
 
-- `index.html`: forsiden med artikler
+- `index.html`: forsiden
+- `artikel/<slug>/index.html`: artikler med eget delingsbillede
+- `assets/site.css` og `assets/article.js`: fælles stil og script til artikelsider
 - `privatliv.html`: privatlivspolitik
 - `DESIGN.md`: de designprincipper, som ændringer skal bevare
-- `og-image.png`: delingsbillede, genskabes med `sh scripts/make-og.sh`
+- `og-image.png`: delingsbillede, genskabes med `sh scripts/make-og.sh` (artikler: `sh scripts/make-og.sh artikel/<slug>/og-image.png "Titel" "Undertekst" "Indsigter / Emne"`)
 - `fonts/`: Archivo som woff2 (SIL Open Font License, se `fonts/LICENSE-Archivo.txt`)
 - `.github/workflows/check.yml`: HTML-validering og linktjek ved hver push
 
