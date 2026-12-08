@@ -461,3 +461,15 @@ html:not(.js) .hero-title-wrap{overflow-x:clip}
 .ai-start-list.entries-list p{max-width:52ch}
 .ai-start{position:relative}#ai-start{position:absolute;top:-80px;left:0}
 @media(max-width:760px){.ai-start-list.entries-list li{grid-template-columns:1fr;gap:6px;padding:20px 0}}
+/* Udbudseksempel (erstatter det fiktive referat, 8.12.2026) */
+.tender-sample .sample-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:var(--gutter);align-items:start;margin-bottom:24px}
+.tender-sample .sample-head h3{margin:0}
+.tender-sample .sample-head p{margin:0;font-size:15px;line-height:1.6;color:var(--muted);max-width:60ch}
+.tender-count{margin:0 0 8px;font-size:15px}
+.tender-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+.tender-list li{display:grid;grid-template-columns:minmax(0,2.4fr) minmax(0,1.2fr) minmax(0,.9fr) minmax(0,.9fr);gap:20px;align-items:baseline;padding:16px 0;border-bottom:1px solid var(--line);font-size:15px}
+.tender-list a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
+.tender-list a:hover,.tender-list a:focus-visible{text-decoration-color:var(--blue)}
+.tender-buyer,.tender-value{color:var(--muted)}
+.tender-deadline{color:var(--blue);font-weight:500}
+@media(max-width:760px){.tender-sample .sample-head{grid-template-columns:1fr;gap:8px}.tender-list li{grid-template-columns:1fr 1fr;gap:4px 16px}.tender-list li>a{grid-column:1/-1;margin-bottom:4px}.tender-buyer{grid-column:1/-1}}
