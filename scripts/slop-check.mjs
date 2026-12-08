@@ -1,5 +1,5 @@
 // Fanger AI-slop i sidens synlige tekst: pyntesymboler, tankestreger,
-// stilistiske vendinger, buzzwords, gentagne ord og gentagne links.
+// stilistiske vendinger, korte "X. Y."-overskrifter, buzzwords, gentagne ord og gentagne links.
 // Brug: node scripts/slop-check.mjs           fejler, hvis en grænse overskrides
 //       node scripts/slop-check.mjs --report  udskriver kun; fejler aldrig
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
@@ -111,6 +111,15 @@ function analyse(page, repeatTerms) {
     results.push({ id: `repeat:${term}`, label: `gentaget: "${term}"`, count: found.length,
       hits: found, limitKey: `repeat.${term}` });
   }
+
+  // Overskrifter bygget af korte sætninger: "Små skridt. Tæt på virkeligheden."
+  const staccato = [];
+  for (const m of body.matchAll(/<h([1-4])\b[^>]*>([\s\S]*?)<\/h\1>/gi)) {
+    const t = decodeEntities(m[2].replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim();
+    const parts = t.split(/(?<=[.!?])\s+/).filter(Boolean);
+    if (parts.length >= 2 && parts.every(x => x.split(' ').length <= 5)) staccato.push({ line: lineOf(m.index), value: t });
+  }
+  add('staccatoHeadings', 'overskrifter med korte sætninger ("X. Y.")', staccato.length, { hits: staccato });
 
   // Links med samme destination eller samme tekst.
   const links = [];

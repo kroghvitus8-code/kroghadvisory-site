@@ -1,7 +1,8 @@
 {
   "_kommentar": "Grænser pr. side for scripts/slop-check.mjs. Tallene er sat på det nuværende maksimum pr. side efter oprydningen 7. dec. 2026, så de kun kan falde. Stram dem efter oprydningen: sænk et tal, når siden ligger under grænsen, og sæt mønsteret til 0, når det er helt væk. Kør 'node scripts/slop-check.mjs --report' for at se de aktuelle tal pr. side.",
   "limits": {
-    "symbols": 2,
+    "symbols": 0,
+    "staccatoHeadings": 0,
     "dashes": 5,
     "ladOs": 0,
     "ikkeMenY": 1,
