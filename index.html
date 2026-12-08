@@ -25,6 +25,7 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
 
 <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/tools.css">
 </head>
 <body id="top">
 <a class="skip-link" href="#indhold">Gå til indhold</a>
@@ -75,38 +76,22 @@
     </section>
 
     <section class="practice section wrap" id="praksis" aria-labelledby="practice-title">
-      <div class="practice-heading"><div><h2 id="practice-title">Tre opgaver,<br>vi kan starte med</h2></div><p class="practice-intro">Alle tre slutter med, at en medarbejder kontrollerer resultatet.</p></div>
-      <div class="practice-tabs" role="tablist" aria-label="Vælg et workflow"><button id="tab-meetings" type="button" role="tab" aria-selected="true" aria-controls="panel-meetings" data-example="meetings">Mødereferater</button><button id="tab-documents" type="button" role="tab" aria-selected="false" aria-controls="panel-documents" tabindex="-1" data-example="documents">Dokumenter</button><button id="tab-research" type="button" role="tab" aria-selected="false" aria-controls="panel-research" tabindex="-1" data-example="research">Kildesøgning</button></div>
-      <div class="practice-panel" id="panel-meetings" role="tabpanel" aria-labelledby="tab-meetings" tabindex="0">
-        <div class="workflow-heading"><span class="example-label">Illustrativt eksempel</span></div>
-        <div class="workflow-stages"><div><span class="workflow-label">Opgave</span><h3>Hvad blev egentlig aftalt?</h3><p>Beslutninger og opgaver ligger spredt i et langt mødereferat.</p></div><div><span class="workflow-label">Arbejdsgang</span><h3>Beslutninger og opgaver samles i én liste</h3><p>AI forbereder en liste med opgave, ansvarlig og frist ud fra referatet.</p></div><div><span class="workflow-label">Værktøj</span><h3>En chatmodel med en fast skabelon</h3><p>En fast arbejdsgang, som kollegerne kan bruge og gentage.</p></div></div>
-        <div class="workflow-review"><div><h4>Det faglige tjek</h4><p>Stemmer aftalerne med referatet? Manglende ansvarlige og frister markeres som uafklarede. Mødelederen godkender.</p></div><span class="review-person">En medarbejder <br>godkender.</span></div>
-      </div>
-      <div class="practice-panel" id="panel-documents" role="tabpanel" aria-labelledby="tab-documents" tabindex="0" hidden>
-        <div class="workflow-heading"><span class="example-label">Illustrativt eksempel</span></div>
-        <div class="workflow-stages"><div><span class="workflow-label">Opgave</span><h3>Er beskrivelser og krav afstemt?</h3><p>Et tilbud skal sammenholdes med kravene i kundens opgavebeskrivelse.</p></div><div><span class="workflow-label">Arbejdsgang</span><h3>Afvigelser markeres med henvisning til kilden</h3><p>AI forbereder et overblik over mulige afvigelser med henvisning til kilderne.</p></div><div><span class="workflow-label">Værktøj</span><h3>Dokumentanalyse på et afgrænset grundlag</h3><p>Et afgrænset dokumentgrundlag og en fast struktur for gennemgangen.</p></div></div>
-        <div class="workflow-review"><div><h4>Det faglige tjek</h4><p>Projektets rådgiver kontrollerer versioner, henvisninger og vurderinger. AI-oversigten er et hjælpemiddel til gennemgang, ikke en godkendelse.</p></div><span class="review-person">En medarbejder <br>godkender.</span></div>
-      </div>
-      <div class="practice-panel" id="panel-research" role="tabpanel" aria-labelledby="tab-research" tabindex="0" hidden>
-        <div class="workflow-heading"><span class="example-label">Illustrativt eksempel</span></div>
-        <div class="workflow-stages"><div><span class="workflow-label">Opgave</span><h3>Hvor begynder vi i et nyt emne?</h3><p>Et nyt emne skal belyses, før projektgruppen kan arbejde videre.</p></div><div><span class="workflow-label">Arbejdsgang</span><h3>Temaer og åbne spørgsmål samles</h3><p>AI hjælper med at samle temaer og åbne spørgsmål fra de valgte kilder.</p></div><div><span class="workflow-label">Værktøj</span><h3>En kildesamling og et kort notat</h3><p>En fælles struktur, så projektgruppen kan finde tilbage til grundlaget.</p></div></div>
-        <div class="workflow-review"><div><h4>Det faglige tjek</h4><p>En medarbejder vurderer kildernes relevans, dato og troværdighed og kontrollerer, at notatets udsagn faktisk er underbygget.</p></div><span class="review-person">En medarbejder <br>godkender.</span></div>
-      </div>
-<!-- udbud:start -->
-      <div class="example-sample tender-sample" role="group" aria-labelledby="sample-title">
-        <div class="sample-head"><h3 id="sample-title">Et konkret eksempel: nye udbud</h3><p>Rigtige udbud hentet automatisk fra EU's udbudsdatabase TED den 8. dec. 2026. Søgeprofil: rådgivning om byggeri og anlæg i Danmark, offentliggjort de seneste 14 dage.</p></div>
-        <p class="tender-count">28 nye udbudsbekendtgørelser. 17 er rådgivningsopgaver med en frist, der ikke er passeret. De 5 med den nærmeste frist:</p>
-        <ol class="tender-list" role="list">
-            <li><a href="https://ted.europa.eu/da/notice/-/detail/815750-2026"><span class="tender-title">Rammeaftale om konsulentrådgivningsydelser med mulighed for indlån og konsulenter i vikariater inden for …</span></a><span class="tender-buyer">Trafikstyrelsen</span><span class="tender-deadline">Frist 21. dec. 2026</span><span class="tender-value">ca. 8 mio. kr.</span></li>
-            <li><a href="https://ted.europa.eu/da/notice/-/detail/819730-2026"><span class="tender-title">EU-udbud af kontrakt om totalrådgivning i forbindelse med Magleparken 10-14</span></a><span class="tender-buyer">Ballerup Kommune</span><span class="tender-deadline">Frist 22. dec. 2026</span><span class="tender-value">ca. 2 mio. kr.</span></li>
-            <li><a href="https://ted.europa.eu/da/notice/-/detail/832269-2026"><span class="tender-title">Totalrådgivning vedr. genopbygning af Hal A i Ringsted Sportscenter (genudbud)</span></a><span class="tender-buyer">Ringsted Kommune</span><span class="tender-deadline">Frist 4. jan. 2027</span><span class="tender-value">Værdi ikke angivet</span></li>
-            <li><a href="https://ted.europa.eu/da/notice/-/detail/841485-2026"><span class="tender-title">Udbud af totalrådgivning til Plus Bolig afd. 1045 i Aalborg</span></a><span class="tender-buyer">Plus Bolig</span><span class="tender-deadline">Frist 4. jan. 2027</span><span class="tender-value">ca. 25 mio. kr.</span></li>
-            <li><a href="https://ted.europa.eu/da/notice/-/detail/842313-2026"><span class="tender-title">Fensmarkskole Renovering og modernisering - Totalrådgivning</span></a><span class="tender-buyer">Københavns Kommune</span><span class="tender-deadline">Frist 4. jan. 2027</span><span class="tender-value">ca. 5 mio. kr.</span></li>
-        </ol>
+      <div class="practice-heading"><div><h2 id="practice-title">Prøv det selv</h2></div><p class="practice-intro">Tre værktøjer, I kan bruge i dag. Politik og prompt laves i jeres browser, og intet sendes til os.</p></div>
+      <div class="practice-tabs" role="tablist" aria-label="Vælg et værktøj"><button id="tab-udbud" type="button" role="tab" aria-selected="true" aria-controls="panel-udbud">Udbud for jeres branche</button><button id="tab-prompt" type="button" role="tab" aria-selected="false" aria-controls="panel-prompt" tabindex="-1">Prompt til en fast opgave</button><button id="tab-politik" type="button" role="tab" aria-selected="false" aria-controls="panel-politik" tabindex="-1">Udkast til AI-politik</button></div>
+      <div class="practice-panel tool-panel" id="panel-udbud" role="tabpanel" aria-labelledby="tab-udbud" tabindex="0">
+        <p class="tool-lead"><strong>Byg og automatisér.</strong> Alle åbne danske udbud fra EU's udbudsdatabase, hentet automatisk hver morgen. Vælg jeres branche og region.</p>
+        <div class="tool" id="tool-udbud" data-src="data/udbud.json"><noscript><p class="udbud-status">Listen kræver JavaScript. Se alle danske udbud på <a href="https://ted.europa.eu/da/">ted.europa.eu</a>.</p></noscript></div>
         <p class="sample-note">Overvågningen finder og sorterer. Den læser ikke udbudsmaterialet og vurderer ikke, om I skal byde. Det gør en medarbejder, der kender jeres kompetencer og kapacitet.</p>
       </div>
-<!-- udbud:end -->
-      <div class="practice-caption"><p>Mulige arbejdsgange, som skal tilpasses og afprøves på jeres materiale.</p><a href="#kontakt" class="text-link">Hvilken opgave fylder hos jer?</a></div>
+      <div class="practice-panel tool-panel" id="panel-prompt" role="tabpanel" aria-labelledby="tab-prompt" tabindex="0" hidden>
+        <p class="tool-lead"><strong>Skab faste workflows.</strong> En gennemarbejdet prompt til fire opgaver, der går igen, og hvad en medarbejder skal tjekke bagefter.</p>
+        <div class="tool" id="tool-prompt"><noscript><p class="udbud-status">Værktøjet kræver JavaScript.</p></noscript></div>
+      </div>
+      <div class="practice-panel tool-panel" id="panel-politik" role="tabpanel" aria-labelledby="tab-politik" tabindex="0" hidden>
+        <p class="tool-lead"><strong>Kom i gang.</strong> Udfyld fem felter, og få et udkast til en AI-politik på én side, som I kan rette til og gennemgå på et møde.</p>
+        <div class="tool" id="tool-politik"><noscript><p class="udbud-status">Værktøjet kræver JavaScript.</p></noscript></div>
+      </div>
+      <div class="practice-caption"><p>Hos en kunde tilpasser vi værktøjerne til jeres systemer og lader dem køre fast.</p><a href="#kontakt" class="text-link">Hvilken opgave fylder hos jer?</a></div>
     </section>
 
     <section class="method section wrap" id="metode" aria-labelledby="method-title">
@@ -427,5 +412,7 @@ if (location.hash.startsWith('#artikel/')) {
   if (slug) location.replace('artikel/' + slug + '/');
 }
 </script>
+<script src="assets/udbud.js" defer></script>
+<script src="assets/tools.js" defer></script>
 </body>
 </html>
