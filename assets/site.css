@@ -482,3 +482,17 @@ main h4,.hero-lede,.about-lead,.article-deck,.section-intro{letter-spacing:-.005
 #hero-title,#hero-title .hero-line{font-stretch:62%!important;font-weight:780!important;font-variation-settings:'wdth' 62,'wght' 780!important}
 .footer-brand{letter-spacing:-.03em!important}
 .faq-row h3{letter-spacing:-.005em!important}
+/* Hydrogen-review 9.12.2026 */
+.article-body .article-deck{font-size:clamp(19px,1.8vw,26px);line-height:1.45}
+@media(max-width:760px){.about-label>.section-label{grid-column:1/-1}}
+.site-footer a.back-top{display:inline-flex;align-items:center;gap:8px}
+.faq-answer p,.service-detail>p,.article-body>:is(p,ul,ol){max-width:62ch}
+.wordmark,.footer-brand{font-stretch:94%!important;font-weight:620!important;font-variation-settings:'wdth' 94,'wght' 620!important;letter-spacing:-.045em!important}
+main .faq-row h3{letter-spacing:-.005em!important}
+:is(h1,h2,h3){text-wrap:balance}
+.nav-contact,.expand-icon{color:var(--ink)}
+.nav-contact:hover,.nav-contact:focus-visible,.service-row:hover .expand-icon,.faq-row:hover .expand-icon{color:var(--blue)}
+.aside-note,.service-formats>p,.method-heading>p,.about-copy,.about-copy p{color:var(--ink)}
+html:not(.has-contact) .contact-bottom{grid-template-columns:1fr}
+main.legal .article-body h1{font-size:clamp(42px,5vw,76px)!important}
+.article-body>:is(p,ul,ol),.article-body li{color:var(--ink)}
