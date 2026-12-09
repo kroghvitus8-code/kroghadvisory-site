@@ -474,3 +474,11 @@ main :is(h2,h3){letter-spacing:-.02em!important}
 main h4,.hero-lede,.about-lead,.article-deck,.section-intro{letter-spacing:-.005em!important}
 .article-body h1{letter-spacing:-.025em!important}
 .ai-start-aside h3{font-stretch:82%;font-variation-settings:'wdth' 82,'wght' 530;font-weight:530}
+/* Typografisystem: kun brandets fire Archivo-snit (9.12.2026).
+   Display 62/780 · Heading 82/530 · Medium 94/620 · Text 100/400 */
+:is(main h1,main h2:not(.hero-lede),main h3,.contact h2,.contact-dialog h2,.archive-title){font-stretch:82%!important;font-weight:530!important;font-variation-settings:'wdth' 82,'wght' 530!important;letter-spacing:-.02em!important}
+:is(main h4,.service-formats h3,.footer-brand,strong,b){font-stretch:94%!important;font-weight:620!important;font-variation-settings:'wdth' 94,'wght' 620!important}
+:is(.section-label,time,.method-caption,.article-meta){font-stretch:100%!important;font-weight:400!important;font-variation-settings:'wdth' 100,'wght' 400!important}
+#hero-title,#hero-title .hero-line{font-stretch:62%!important;font-weight:780!important;font-variation-settings:'wdth' 62,'wght' 780!important}
+.footer-brand{letter-spacing:-.03em!important}
+.faq-row h3{letter-spacing:-.005em!important}
