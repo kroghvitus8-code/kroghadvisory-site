@@ -468,3 +468,9 @@ html:not(.js) .hero-title-wrap{overflow-x:clip}
 body:has(>main.article-page){min-height:100svh;display:flex;flex-direction:column}
 body:has(>main.article-page)>main{flex:1 0 auto}body:has(>main.article-page)>*{width:100%;align-self:stretch}
 @media(max-width:760px){.about{grid-template-columns:1fr}.about-label{display:contents}.about-content,.about-label>*{grid-column:1/-1;grid-row:auto}.about-label>.section-label{order:0}.about-content{order:1}.about-signature{order:2;margin-top:32px}}
+/* Typografi: mindre stram bogstavafstand, så bogstaverne ikke støder sammen (9.12.2026) */
+#hero-title,#hero-title .hero-line{letter-spacing:-.012em!important}
+main :is(h2,h3){letter-spacing:-.02em!important}
+main h4,.hero-lede,.about-lead,.article-deck,.section-intro{letter-spacing:-.005em!important}
+.article-body h1{letter-spacing:-.025em!important}
+.ai-start-aside h3{font-stretch:82%;font-variation-settings:'wdth' 82,'wght' 530;font-weight:530}
