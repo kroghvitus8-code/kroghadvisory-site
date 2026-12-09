@@ -4,7 +4,10 @@ name: Hent udbud
 # efterlader gamle data længe. Commits fra GITHUB_TOKEN starter ikke nye workflow-kørsler.
 on:
   schedule:
+    # GitHub forsinker eller springer planlagte kørsler over, så der er tre om dagen.
     - cron: '30 4 * * *'
+    - cron: '30 10 * * *'
+    - cron: '30 16 * * *'
   push:
     branches: [main]
   workflow_dispatch:
