@@ -2,41 +2,107 @@
    Samme farver, typografi og gitter som forsiden, men færre elementer.
    Læses efter site.css og rører ikke forsiden. */
 
-html{scroll-padding-top:24px}
+html {
+  scroll-padding-top: 24px;
+}
 
 /* Masthead står stille på læsesiderne; hårlinjen bærer siden i stedet for en effekt. */
-.article-header{position:static;border-bottom-color:var(--line)}
-.article-header .article-back{font-size:12px}
+.article-header {
+  position: static;
+  border-bottom-color: var(--line);
+}
+.article-header .article-back {
+  font-size: 12px;
+}
 
 /* Artiklen står i gitterets anden kolonne. Venstremargen er tom, som på en trykt side. */
-.article-page{padding-top:clamp(52px,6vw,96px);padding-bottom:clamp(72px,7vw,112px)}
-.article-layout{grid-template-columns:25% 58.333% 1fr}
-.article-layout>.article-body{grid-column:2}
+.article-page {
+  padding-top: clamp(52px, 6vw, 96px);
+  padding-bottom: clamp(72px, 7vw, 112px);
+}
+.article-layout {
+  grid-template-columns: 25% 58.333% 1fr;
+}
+.article-layout > .article-body {
+  grid-column: 2;
+}
 
 /* Mere luft mellem afsnit og afsnitsoverskrifter. */
-.article-body>p,.article-body li{max-width:66ch}
-.article-body>p{margin-bottom:26px}
-.article-body h2{margin-top:56px;margin-bottom:18px}
+.article-body > p,
+.article-body li {
+  max-width: 66ch;
+}
+.article-body > p {
+  margin-bottom: 26px;
+}
+.article-body h2 {
+  margin-top: 56px;
+  margin-bottom: 18px;
+}
 
 /* Links i brødteksten holdes i blæk og får farve ved berøring. */
-.article-body .text-link{color:var(--ink);border-bottom-color:var(--line)}
-.article-body .text-link:hover{color:var(--blue);border-bottom-color:currentColor}
+.article-body .text-link {
+  color: var(--ink);
+  border-bottom-color: var(--line);
+}
+.article-body .text-link:hover {
+  color: var(--blue);
+  border-bottom-color: currentColor;
+}
 
 /* Afslutning: én dato og én vej videre. */
-.article-end{margin-top:clamp(56px,6vw,76px);padding-top:24px;gap:18px 32px;flex-wrap:wrap}
-.article-end time{font-size:11px;letter-spacing:.02em;color:var(--muted);font-variant-numeric:tabular-nums}
+.article-end {
+  margin-top: clamp(56px, 6vw, 76px);
+  padding-top: 24px;
+  gap: 18px 32px;
+  flex-wrap: wrap;
+}
+.article-end time {
+  font-size: 11px;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
 
 /* Arkivet: titler på linjer, uden etiketter og ikoner. */
-.insights{padding-bottom:clamp(72px,8vw,120px)}
-.article-index .article-row{grid-template-columns:1fr;gap:0;padding-block:clamp(28px,3.2vw,42px);min-height:0}
-.article-index .article-row h3{grid-row:auto}
+.insights {
+  padding-bottom: clamp(72px, 8vw, 120px);
+}
+.article-index .article-row {
+  grid-template-columns: 1fr;
+  gap: 0;
+  padding-block: clamp(28px, 3.2vw, 42px);
+  min-height: 0;
+}
+.article-index .article-row h3 {
+  grid-row: auto;
+}
 
 /* Privatlivspolitik: juridiske afsnit adskilt af hårlinjer. */
-.legal .article-body h1{font-size:clamp(34px,5vw,76px);overflow-wrap:break-word;hyphens:auto;margin-bottom:18px}
-.legal .legal-updated{font-size:12px;letter-spacing:.02em;color:var(--muted);margin-bottom:clamp(36px,4vw,52px)}
-.legal .article-body h2{padding-top:22px;border-top:1px solid var(--line);margin-top:clamp(34px,3.6vw,44px)}
+.legal .article-body h1 {
+  font-size: clamp(34px, 5vw, 76px);
+  overflow-wrap: break-word;
+  hyphens: auto;
+  margin-bottom: 18px;
+}
+.legal .legal-updated {
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+  margin-bottom: clamp(36px, 4vw, 52px);
+}
+.legal .article-body h2 {
+  padding-top: 22px;
+  border-top: 1px solid var(--line);
+  margin-top: clamp(34px, 3.6vw, 44px);
+}
 
-@media(max-width:900px){
-  .article-layout{grid-template-columns:1fr}
-  .article-layout>.article-body{grid-column:1;max-width:68ch}
+@media (max-width: 900px) {
+  .article-layout {
+    grid-template-columns: 1fr;
+  }
+  .article-layout > .article-body {
+    grid-column: 1;
+    max-width: 68ch;
+  }
 }
