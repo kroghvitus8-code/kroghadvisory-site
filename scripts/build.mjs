@@ -4,6 +4,7 @@
 import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { execFileSync } from 'node:child_process';
 
 const site = fileURLToPath(new URL('..', import.meta.url));
 const check = process.argv.includes('--check');
@@ -39,6 +40,22 @@ for (const page of pages) {
     if (check) console.error(`${page}: ikke opdateret. Kør node scripts/build.mjs`);
     else { writeFileSync(file, after); console.log(`opdateret ${page}`); }
   }
+}
+
+// Sitemap: alle committede sider (undtagen 404) skal stå der, og alle poster skal findes.
+// Sider, git ikke kender endnu (kladder), springes over.
+let tracked = null;
+try { tracked = new Set(execFileSync('git', ['ls-files', '.'], { cwd: site, encoding: 'utf8' }).split('\n')); } catch {}
+const sitemap = readFileSync(join(site, 'sitemap.xml'), 'utf8');
+const locs = [...sitemap.matchAll(/<loc>https:\/\/kroghadvisory\.dk\/([^<]*)<\/loc>/g)].map(m => m[1]);
+const urlFor = page => page.replace(/(^|\/)index\.html$/, '$1');
+for (const page of pages) {
+  if (page === '404.html' || (tracked && !tracked.has(page))) continue;
+  if (!locs.includes(urlFor(page))) { console.error(`${page}: mangler i sitemap.xml`); stale++; }
+}
+for (const loc of locs) {
+  const file = loc === '' || loc.endsWith('/') ? `${loc}index.html` : loc;
+  if (!pages.includes(file)) { console.error(`sitemap.xml: ${loc || '/'} findes ikke som side`); stale++; }
 }
 if (check && stale) process.exit(1);
 if (check) console.log(`${pages.length} sider er opdaterede`);
