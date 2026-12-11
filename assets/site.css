@@ -753,11 +753,6 @@
     margin: 80px 0 26px;
     align-items: baseline;
   }
-  .service-formats > p {
-    line-height: 1.6;
-    font-size: 14px;
-    max-width: 46ch;
-  }
 
   /* Working examples: one ruled surface, three complete, keyboard-accessible views. */
   .method-heading {
@@ -1201,7 +1196,6 @@
     color: var(--blue);
   }
   .aside-note,
-  .service-formats > p,
   .method-heading > p,
   .about-copy,
   .about-copy p {
