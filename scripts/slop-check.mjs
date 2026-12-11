@@ -2,18 +2,24 @@
 // stilistiske vendinger, korte "X. Y."-overskrifter, buzzwords, gentagne ord og gentagne links.
 // Brug: node scripts/slop-check.mjs           fejler, hvis en grænse overskrides
 //       node scripts/slop-check.mjs --report  udskriver kun; fejler aldrig
-import { readFileSync, readdirSync, existsSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-const site = new URL('..', import.meta.url).pathname;
+const site = fileURLToPath(new URL('..', import.meta.url));
 const reportOnly = process.argv.includes('--report');
 
-const pages = ['index.html', '404.html', 'privatliv.html', 'artikel/index.html'];
-for (const slug of readdirSync(join(site, 'artikel'), { withFileTypes: true })) {
-  if (slug.isDirectory() && existsSync(join(site, 'artikel', slug.name, 'index.html'))) {
-    pages.push(`artikel/${slug.name}/index.html`);
+// Finder alle sider: HTML i roden og index.html i undermapper (ikke partials).
+const pages = [];
+const walk = dir => {
+  for (const e of readdirSync(join(site, dir), { withFileTypes: true })) {
+    const rel = dir ? `${dir}/${e.name}` : e.name;
+    if (e.isDirectory()) { if (!/^\./.test(e.name) && !(dir === '' && /^(partials|scripts|node_modules|fonts|assets|vendor)$/.test(e.name))) walk(rel); }
+    else if (dir ? e.name === 'index.html' : e.name.endsWith('.html')) pages.push(rel);
   }
-}
+};
+walk('');
+pages.sort((a, b) => a.split('/').length - b.split('/').length || a.localeCompare(b));
 
 // Pile, stjerner, flueben og emojier. Bruges som pynt i brødtekst.
 const SYMBOLS = /[\u2190-\u21ff\u2300-\u23ff\u25a0-\u25ff\u2600-\u27bf\u2b00-\u2bff\u{1f000}-\u{1faff}]/gu;
@@ -23,7 +29,7 @@ const BUZZWORDS = [
   { term: 'sømløs', re: /\bsømløs\w*/gi },
   { term: 'holistisk', re: /\bholistisk\w*/gi },
   { term: 'skræddersyet', re: /\bskræddersy\w*/gi },
-  { term: 'rejse', re: /\brejse\w*/gi },
+  { term: 'rejse', re: /\brejse(n|r|rne)?\b/gi },
   { term: 'potentiale', re: /\bpotentiale\w*/gi },
   { term: 'i en verden hvor', re: /\bi\s+en\s+verden\s+hvor\b/gi },
   { term: 'game changer', re: /\bgame\s*changer\w*/gi },

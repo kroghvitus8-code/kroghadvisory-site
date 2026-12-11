@@ -496,3 +496,26 @@ main .faq-row h3{letter-spacing:-.005em!important}
 html:not(.has-contact) .contact-bottom{grid-template-columns:1fr}
 main.legal .article-body h1{font-size:clamp(42px,5vw,76px)!important}
 .article-body>:is(p,ul,ol),.article-body li{color:var(--ink)}
+
+/* Fejlrunde 11. dec.: links, fokus, touch-mål, afstand */
+.skip-link{width:auto!important}
+main[tabindex="-1"]:focus{outline:none}
+main[tabindex="-1"]:focus-visible h1{outline:2px solid var(--blue);outline-offset:6px}
+.hero-lede{text-wrap:balance}
+.text-link{position:relative}
+.text-link::before{content:'';position:absolute;left:0;right:0;top:50%;height:44px;transform:translateY(-50%)}
+.about{padding-bottom:0}
+.article-body a:not([class]),.legal a:not([class]){text-decoration:underline;text-decoration-color:var(--muted);text-decoration-thickness:1px;text-underline-offset:3px}
+.article-body a:not([class]):hover,.legal a:not([class]):hover{color:var(--blue);text-decoration-color:currentColor}
+.wordmark:hover,.footer-brand:hover{opacity:.75}
+.site-footer a:not(.footer-brand):hover,.text-link:hover{color:var(--blue)}
+.text-link:hover{border-bottom-color:var(--blue)}
+@media(max-width:760px){
+  .faq-row .expand-icon{grid-row:1}
+  .hero-cta{padding-top:13px;padding-bottom:7px}
+  .article-back{min-height:44px;display:inline-flex;align-items:center;padding-block:0;margin-block:0}
+  .menu-toggle{min-height:44px}
+  .wordmark{min-height:44px}
+  .site-footer a:not(.footer-brand),.site-footer .back-top{padding-block:14px;margin-block:-14px}
+}
+@media(max-height:500px){.site-header{position:static}}

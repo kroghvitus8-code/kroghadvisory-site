@@ -1,18 +1,24 @@
 // Indsætter fælles dele (partials/*.html) mellem markører i sidens HTML-filer.
 // Brug: node scripts/build.mjs          opdaterer filerne
 //       node scripts/build.mjs --check  fejler, hvis en fil ikke er opdateret (til CI)
-import { readFileSync, writeFileSync, readdirSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-const site = new URL('..', import.meta.url).pathname;
+const site = fileURLToPath(new URL('..', import.meta.url));
 const check = process.argv.includes('--check');
 
-const pages = ['index.html', '404.html', 'privatliv.html', 'artikel/index.html'];
-for (const slug of readdirSync(join(site, 'artikel'), { withFileTypes: true })) {
-  if (slug.isDirectory() && existsSync(join(site, 'artikel', slug.name, 'index.html'))) {
-    pages.push(`artikel/${slug.name}/index.html`);
+// Finder alle sider: HTML i roden og index.html i undermapper (ikke partials).
+const pages = [];
+const walk = dir => {
+  for (const e of readdirSync(join(site, dir), { withFileTypes: true })) {
+    const rel = dir ? `${dir}/${e.name}` : e.name;
+    if (e.isDirectory()) { if (!/^\./.test(e.name) && !(dir === '' && /^(partials|scripts|node_modules|fonts|assets|vendor)$/.test(e.name))) walk(rel); }
+    else if (dir ? e.name === 'index.html' : e.name.endsWith('.html')) pages.push(rel);
   }
-}
+};
+walk('');
+pages.sort((a, b) => a.split('/').length - b.split('/').length || a.localeCompare(b));
 
 // 404 kan vises på enhver sti, så den bruger rod-relative links.
 const rootFor = page => page === '404.html' ? '/' : '../'.repeat(page.split('/').length - 1);
@@ -27,7 +33,7 @@ for (const page of pages) {
       .replaceAll('{{root}}', rootFor(page)).replaceAll('{{home}}', homeFor(page));
     return `<!-- partial:${name} -->${body}<!-- /partial:${name} -->`;
   });
-  if (!after.includes('<!-- partial:footer -->')) { console.error(`${page}: mangler <!-- partial:footer -->`); stale++; continue; }
+  if (!/<!-- partial:footer -->[\s\S]*?<!-- \/partial:footer -->/.test(after)) { console.error(`${page}: mangler <!-- partial:footer -->`); stale++; continue; }
   if (after !== before) {
     stale++;
     if (check) console.error(`${page}: ikke opdateret. Kør node scripts/build.mjs`);

@@ -9,6 +9,15 @@
   <meta name="color-scheme" content="only light">
   <meta name="darkreader-lock">
   <title>Krogh Advisory — AI i praksis, opgave for opgave</title>
+  <script>
+// Gamle links til artikler (#artikel/...) sendes videre til de rigtige sider.
+if (location.hash.startsWith('#artikel/')) {
+  let slug = location.hash.slice(9);
+  try { slug = decodeURIComponent(slug); } catch (e) {}
+  slug = slug.toLowerCase().replace(/[^a-z0-9-]/g, '');
+  if (slug) location.replace('artikel/' + slug + '/');
+}
+</script>
   <meta name="description" content="Vi hjælper virksomheder med at bruge AI i det daglige arbejde: workshops på egne opgaver, faste workflows med faglig kontrol og værktøjer til de opgaver, der går igen.">
   <meta property="og:title" content="Krogh Advisory — AI i praksis">
   <link rel="canonical" href="https://kroghadvisory.dk/">
@@ -41,7 +50,7 @@
   </header>
   <nav id="mobile-nav" class="mobile-nav" aria-label="Mobilnavigation" hidden><a href="#ydelser">Ydelser</a><a href="#metode">Metode</a><a href="#indsigter">Indsigter</a><a href="#om">Om</a><a href="#kontakt">Kontakt</a></nav>
 
-  <main id="indhold">
+  <main id="indhold" tabindex="-1">
     <section class="hero" aria-labelledby="hero-title">
       <svg class="hero-grid" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><pattern id="construction-grid" width="120" height="120" patternUnits="userSpaceOnUse"><path d="M120 0H0V120" fill="none" stroke="currentColor" stroke-width="1"/></pattern></defs><rect width="100%" height="100%" fill="url(#construction-grid)"/></svg>
       <div class="hero-title-wrap wrap"><h1 id="hero-title"><span class="hero-line">AI</span> <span class="hero-line">I PRAKSIS</span></h1></div>
@@ -49,7 +58,7 @@
         <div class="hero-symbol" aria-hidden="true">
           <svg class="hero-plus" viewBox="0 0 180 180" focusable="false"><path d="M77 0h26v77h77v26h-77v77H77v-77H0V77h77z"/></svg>
         </div>
-        <div class="hero-position"><h2 class="hero-lede">Vi hjælper virksomheder med at bruge AI i det daglige arbejde. Vi underviser medarbejderne, udvikler fælles workflows og bygger værktøjer til de opgaver, der går igen.</h2><a class="hero-cta" href="#indgange">Se, hvordan I kan begynde</a></div>
+        <div class="hero-position"><p class="hero-lede">Vi hjælper virksomheder med at bruge AI i det daglige arbejde. Vi underviser medarbejderne, udvikler fælles workflows og bygger værktøjer til de opgaver, der går igen.</p><a class="hero-cta" href="#indgange">Se, hvordan I kan begynde</a></div>
       </div>
     </section>
 
@@ -88,9 +97,9 @@
     <section class="insights section wrap" id="indsigter" aria-labelledby="insights-title">
       <div class="insights-heading"><h2 id="insights-title">Noter</h2><p class="section-intro">Korte noter om AI-regler,<br>arbejdsgange og automatisering.</p></div>
       <div class="article-index">
-        <a class="article-row" href="artikel/start-med-opgaven/"><div class="article-meta" aria-hidden="true"><time datetime="2026-10-16">16.10.2026</time></div><h3>Vælg opgaven, før I<br>vælger værktøjet</h3></a>
-        <a class="article-row" href="artikel/foer-du-bygger-en-agent/"><div class="article-meta" aria-hidden="true"><time datetime="2026-10-16">16.10.2026</time></div><h3>Har I brug for en agent<br>eller et bedre workflow?</h3></a>
-        <a class="article-row" href="artikel/fra-forsoeg-til-faelles-praksis/"><div class="article-meta" aria-hidden="true"><time datetime="2026-10-16">16.10.2026</time></div><h3>Fra én medarbejders forsøg<br>til fælles praksis</h3></a>
+        <a class="article-row" href="artikel/start-med-opgaven/"><div class="article-meta"><time datetime="2026-10-16">16.10.2026</time></div><h3>Vælg opgaven, før I<br>vælger værktøjet</h3></a>
+        <a class="article-row" href="artikel/foer-du-bygger-en-agent/"><div class="article-meta"><time datetime="2026-10-16">16.10.2026</time></div><h3>Har I brug for en agent<br>eller et bedre workflow?</h3></a>
+        <a class="article-row" href="artikel/fra-forsoeg-til-faelles-praksis/"><div class="article-meta"><time datetime="2026-10-16">16.10.2026</time></div><h3>Fra én medarbejders forsøg<br>til fælles praksis</h3></a>
       </div>
       <a class="text-link insights-all" href="artikel/">Alle noter</a>
     </section>
@@ -310,33 +319,6 @@ if (dialog) {
   });
 }
 
-const exampleTabs = [...document.querySelectorAll('.practice-tabs [role="tab"]')];
-if (exampleTabs.length) {
-  const activateExample = (activeTab, moveFocus = false) => {
-    exampleTabs.forEach(tab => {
-      const active = tab === activeTab;
-      tab.setAttribute('aria-selected', String(active));
-      tab.tabIndex = active ? 0 : -1;
-      const panel = document.getElementById(tab.getAttribute('aria-controls'));
-      if (panel) panel.hidden = !active;
-    });
-    if (moveFocus) activeTab.focus();
-  };
-  exampleTabs.forEach((tab, index) => {
-    tab.addEventListener('click', () => activateExample(tab));
-    tab.addEventListener('keydown', event => {
-      let next = index;
-      if (event.key === 'ArrowRight') next = (index + 1) % exampleTabs.length;
-      else if (event.key === 'ArrowLeft') next = (index - 1 + exampleTabs.length) % exampleTabs.length;
-      else if (event.key === 'Home') next = 0;
-      else if (event.key === 'End') next = exampleTabs.length - 1;
-      else return;
-      event.preventDefault();
-      activateExample(exampleTabs[next], true);
-    });
-  });
-}
-
 const serviceRows = [...document.querySelectorAll('.service-row')];
 let printing = false;
 serviceRows.forEach(row => row.addEventListener('toggle', () => {
@@ -344,15 +326,12 @@ serviceRows.forEach(row => row.addEventListener('toggle', () => {
   if (row.open) serviceRows.forEach(other => { if (other !== row) other.open = false; });
 }));
 
-const progressLine = document.querySelector('.reading-progress');
 const siteHeader = document.querySelector('.site-header');
 const navLinks = [...document.querySelectorAll('.desktop-nav a[href^="#"]')];
 const navTargets = navLinks.map(link => ({ link, target: document.querySelector(link.getAttribute('href')) })).filter(item => item.target);
 let scrollFrame = 0;
 const updateScrollState = () => {
   const scrollTop = window.scrollY;
-  const pageRange = document.documentElement.scrollHeight - window.innerHeight;
-  if (progressLine) progressLine.style.transform = `scaleX(${pageRange > 0 ? Math.min(1, Math.max(0, scrollTop / pageRange)) : 0})`;
   if (siteHeader) siteHeader.classList.toggle('is-scrolled', scrollTop > 12);
   const threshold = (siteHeader?.offsetHeight || 80) + 100;
   let active = null;
@@ -379,18 +358,9 @@ if (homeBackTop) homeBackTop.addEventListener('click', event => {
   if (title) { title.tabIndex = -1; title.focus({ preventScroll: true }); }
 });
 let printOpened = [];
-window.addEventListener('beforeprint', () => { printing = true; printOpened = [...document.querySelectorAll('details:not([open])')]; printOpened.forEach(d => { d.open = true; }); document.querySelectorAll('.practice-panel[hidden]').forEach(p => { p.dataset.printShown = '1'; p.hidden = false; }); });
-window.addEventListener('afterprint', () => { printOpened.forEach(d => { d.open = false; }); printOpened = []; setTimeout(() => { printing = false; }, 500); document.querySelectorAll('.practice-panel[data-print-shown]').forEach(p => { p.hidden = true; delete p.dataset.printShown; }); });
+window.addEventListener('beforeprint', () => { printing = true; printOpened = [...document.querySelectorAll('details:not([open])')]; printOpened.forEach(d => { d.open = true; }); });
+window.addEventListener('afterprint', () => { printOpened.forEach(d => { d.open = false; }); printOpened = []; setTimeout(() => { printing = false; }, 500); });
 
-</script>
-<script>
-// Gamle links til artikler (#artikel/...) sendes videre til de rigtige sider.
-if (location.hash.startsWith('#artikel/')) {
-  let slug = location.hash.slice(9);
-  try { slug = decodeURIComponent(slug); } catch (e) {}
-  slug = slug.toLowerCase().replace(/[^a-z0-9-]/g, '');
-  if (slug) location.replace('artikel/' + slug + '/');
-}
 </script>
 </body>
 </html>

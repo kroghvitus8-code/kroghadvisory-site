@@ -1,0 +1,3 @@
+# GitHub Pages: interne værktøjer og noter udgives ikke.
+# En egen exclude-liste erstatter Jekylls standard, så den gentages her.
+exclude: [partials, scripts, DESIGN.md, README.md, slop.config.json, node_modules, vendor, Gemfile, Gemfile.lock]
