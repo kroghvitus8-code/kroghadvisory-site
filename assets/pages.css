@@ -58,12 +58,6 @@
     gap: 18px 32px;
     flex-wrap: wrap;
   }
-  .article-end time {
-    font-size: 11px;
-    letter-spacing: 0.02em;
-    color: var(--muted);
-    font-variant-numeric: tabular-nums;
-  }
 
   /* Arkivet: titler på linjer, uden etiketter og ikoner. */
   .insights {

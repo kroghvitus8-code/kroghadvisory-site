@@ -117,7 +117,6 @@
     margin-inline: auto;
   }
   .section-label,
-  .article-meta,
   .method-caption {
     font-weight: 450;
     line-height: 1.4;
@@ -406,14 +405,6 @@
     gap: 19px 25px;
     padding-block: 28px;
     min-height: 174px;
-  }
-  .article-meta {
-    display: flex;
-    letter-spacing: 0.04em;
-  }
-  .article-meta time {
-    font-variant-numeric: tabular-nums;
-    color: var(--muted);
   }
   .article-row h3 {
     font-stretch: 85%;
@@ -808,9 +799,6 @@
     line-height: 1.65;
     margin-top: 23px;
   }
-  .article-row .article-meta {
-    font-size: 10px;
-  }
   .brand-drawing {
     width: min(310px, 100%);
     margin-top: 48px;
@@ -1136,12 +1124,6 @@
     gap: 10px;
     padding-block: 30px;
     min-height: 0;
-  }
-  #home-view .article-row .article-meta {
-    grid-column: 1;
-    grid-row: auto;
-    flex-direction: row;
-    gap: 20px;
   }
   #home-view .article-row h3 {
     grid-column: 1;
@@ -1621,9 +1603,6 @@
       min-height: 158px;
       padding-block: 25px;
       gap: 17px;
-    }
-    .article-row .article-meta {
-      font-size: 9px;
     }
     .article-row h3 {
       font-size: 29px;

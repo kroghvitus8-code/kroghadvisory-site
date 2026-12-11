@@ -17,11 +17,9 @@ const isArticle = path.startsWith('artikel/');
 const root = '../'.repeat(path.split('/').length);
 const url = `https://kroghadvisory.dk/${path}/`;
 const today = new Date().toISOString().slice(0, 10);
-const months = ['januar', 'februar', 'marts', 'april', 'maj', 'juni', 'juli', 'august', 'september', 'oktober', 'november', 'december'];
-const d = new Date(); const human = `${d.getDate()}. ${months[d.getMonth()]} ${d.getFullYear()}`;
 const esc = s => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 const org = { '@type': 'ProfessionalService', '@id': 'https://kroghadvisory.dk/#organisation', name: 'Krogh Advisory', url: 'https://kroghadvisory.dk/' };
-const ld = { '@context': 'https://schema.org', '@graph': [{ '@type': 'Article', headline: title, description, datePublished: today, inLanguage: 'da',
+const ld = { '@context': 'https://schema.org', '@graph': [{ '@type': 'Article', headline: title, description, inLanguage: 'da',
   image: 'https://kroghadvisory.dk/og-image.png', mainEntityOfPage: url, author: org, publisher: { ...org, logo: 'https://kroghadvisory.dk/logo.png' } }] };
 
 const html = `<!doctype html>
@@ -58,7 +56,7 @@ const html = `<!doctype html>
 <div class="article-layout"><article class="article-body"><h1>${esc(title)}</h1><p class="article-deck">${esc(description)}</p>
         <h2>Første afsnit</h2>
         <p>Skriv teksten her.</p>
-<div class="article-end"><span>Krogh Advisory · <time datetime="${today}">${human}</time></span><a class="text-link" href="${root}#kontakt">Vend en opgave med os</a></div></article></div></main>
+<div class="article-end"><span>Krogh Advisory</span><a class="text-link" href="${root}#kontakt">Vend en opgave med os</a></div></article></div></main>
 <!-- partial:footer --><!-- /partial:footer -->
 <script src="${root}assets/article.js" defer></script>
 </body>
