@@ -141,6 +141,10 @@ Statisk HTML uden cookies og tracking. Kun open source-værktøjer.
 - **Ret den regel, der styrer.** Find den vindende regel (Chrome DevTools MCP
   `get_css_styles`, eller DevTools) og ret den. Læg aldrig en ny "runde" eller blok
   nederst, der overskriver ældre regler.
+- **Ét sted pr. ting.** Hver selektor findes én gang pr. lag og kontekst. Grundregler
+  står først; derefter én `@media`-blok pr. brudpunkt nederst i laget (bredest først:
+  1100, 760, 600, 520, 380), så reduceret bevægelse, tvungne farver og print. Læg nye
+  mobilregler i den eksisterende blok. `npm run lint:css` skal være uden dubletter.
 - **Ingen `!important`.** CSS'en er i to lag: `@layer base` og `@layer overrides`.
   Brug specificitet i `base`; `overrides` er kun til det, der skal slå alt andet.
   Eneste undtagelse er print-reglen for hero-titlen, der skal slå JS' inline-størrelse.
