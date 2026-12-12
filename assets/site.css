@@ -116,11 +116,6 @@
     max-width: 1920px;
     margin-inline: auto;
   }
-  .section-label,
-  .method-caption {
-    font-weight: 450;
-    line-height: 1.4;
-  }
   .skip-link {
     position: fixed;
     top: 12px;
@@ -291,15 +286,6 @@
     align-items: start;
     margin-bottom: 64px;
   }
-  .section-label {
-    display: flex;
-    align-items: baseline;
-    text-transform: uppercase;
-    padding-top: 8px;
-    font-size: 11px;
-    letter-spacing: 0.065em;
-    gap: 25px;
-  }
   .section h2,
   .contact-dialog h2 {
     font-stretch: 85%;
@@ -310,6 +296,7 @@
     letter-spacing: -0.045em;
   }
   .service-table {
+    margin-top: 88px;
     border-top: 1px solid var(--ink);
   }
   .service-row {
@@ -384,15 +371,6 @@
     padding-block: 7px;
     position: relative;
   }
-  .method-caption {
-    align-items: center;
-    color: var(--muted);
-    letter-spacing: 0.01em;
-    gap: 11px;
-    display: block;
-    margin-top: 20px;
-    font-size: 11px;
-  }
   .article-index {
     border-top: 1px solid var(--ink);
   }
@@ -441,10 +419,6 @@
     font-size: 14px;
     margin-top: 29px;
     line-height: 1.5;
-  }
-  .about-signature p > span {
-    color: var(--muted);
-    font-size: 11px;
   }
   .about-lead {
     line-height: 1.45;
@@ -726,10 +700,6 @@
     justify-content: space-between;
     padding-bottom: 4px;
   }
-  .aside-note {
-    font-size: 14px;
-    line-height: 1.6;
-  }
   .section h2 {
     font-size: clamp(45px, 4.7vw, 83px);
     font-variation-settings:
@@ -746,13 +716,6 @@
   }
 
   /* Three starting points share one open typographic grid. */
-  .service-formats {
-    display: grid;
-    grid-template-columns: 41.667% 58.333%;
-    gap: 0;
-    margin: 80px 0 26px;
-    align-items: baseline;
-  }
 
   /* Working examples: one ruled surface, three complete, keyboard-accessible views. */
   .method-heading {
@@ -761,15 +724,6 @@
     grid-template-columns: 58.333% 41.667%;
     align-items: end;
     margin-bottom: 52px;
-  }
-  .method-heading > p:last-child {
-    align-self: end;
-    justify-self: end;
-    color: var(--muted);
-    font-size: 15px;
-    line-height: 1.6;
-    max-width: 34ch;
-    padding-bottom: 8px;
   }
 
   /* The index is deliberately asymmetric rather than another full-width table. */
@@ -815,14 +769,6 @@
     stroke: var(--blue);
     fill: none;
     stroke-width: 0.7;
-  }
-  .brand-drawing > span {
-    display: block;
-    text-align: center;
-    font-size: 10px;
-    color: var(--muted);
-    letter-spacing: 0.025em;
-    margin-top: 4px;
   }
   .about-content h2 {
     font-size: clamp(43px, 4.55vw, 76px);
@@ -1060,18 +1006,8 @@
   .section-heading .section-intro {
     margin-top: 0;
   }
-  .section-heading .aside-note {
-    margin-top: 26px;
-    max-width: 34ch;
-  }
   .ai-start-list li {
     border-bottom: 1px solid var(--line);
-  }
-  .service-formats h3 {
-    font-size: 14px;
-    font-weight: 500;
-    letter-spacing: -0.01em;
-    text-transform: none;
   }
   .service-row summary > .summary-text {
     line-height: 1.5;
@@ -1195,8 +1131,6 @@
   .faq-row:hover .expand-icon {
     color: var(--blue);
   }
-  .aside-note,
-  .method-heading > p,
   .about-copy,
   .about-copy p {
     color: var(--ink);
@@ -1345,9 +1279,6 @@
     .service-detail {
       grid-template-columns: 42% 1fr;
     }
-    .method-heading > p:last-child {
-      max-width: 30ch;
-    }
   }
   @media (max-width: 760px) {
     .menu-toggle {
@@ -1422,11 +1353,6 @@
       font-size: 24.5vw;
       line-height: 0.82;
     }
-    .section-label {
-      padding-top: 0;
-      font-size: 10px;
-      gap: 19px;
-    }
     .expand-icon {
       align-self: center;
       width: 19px;
@@ -1480,19 +1406,8 @@
       gap: 14px;
       margin-top: 35px;
     }
-    .section-aside .aside-note.experience-note {
-      display: block;
-      max-width: 420px;
-      font-size: 12px;
-      line-height: 1.65;
-      margin-top: 24px;
-    }
     .about .brand-drawing {
       display: none;
-    }
-    .about-label > .section-label {
-      grid-column: 1/-1;
-      order: 0;
     }
     .faq-row .expand-icon {
       grid-row: 1;
@@ -1572,11 +1487,6 @@
       font-size: 12px;
       gap: 20px;
     }
-    .method-caption {
-      line-height: 1.6;
-      align-items: baseline;
-      gap: 8px;
-    }
     .insights {
       grid-template-columns: 1fr;
       gap: 34px;
@@ -1617,18 +1527,8 @@
       margin: 30px 0 0;
       width: 125px;
     }
-    .brand-drawing > span {
-      display: none;
-    }
     .about-signature {
-      display: block;
-      margin: 26px 0 0;
-      font-size: 14px;
-      order: 2;
-      margin-top: 32px;
-    }
-    .about-signature p > span {
-      font-size: 11px;
+      display: none;
     }
     .about-content h2 {
       font-size: 46px;
@@ -1766,10 +1666,8 @@
     .ai-start-list {
       column-gap: 0;
     }
-    .service-formats {
-      grid-template-columns: 1fr;
-      gap: 12px;
-      margin: 56px 0 22px;
+    .service-table {
+      margin-top: 72px;
     }
     .service-row summary {
       grid-template-columns: 1fr 22px;
@@ -1789,12 +1687,6 @@
       grid-template-columns: 1fr;
       gap: 18px;
       margin-bottom: 36px;
-    }
-    .method-heading > p:last-child {
-      display: block;
-      justify-self: start;
-      font-size: 14px;
-      padding-bottom: 0;
     }
     .method-list li {
       grid-template-columns: 1fr;
@@ -1905,9 +1797,6 @@
     }
     .section h2 {
       font-size: 41px;
-    }
-    .section-label {
-      font-size: 9px;
     }
     .article-row h3 {
       font-size: 27px;
